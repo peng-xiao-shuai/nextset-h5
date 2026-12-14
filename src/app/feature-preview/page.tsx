@@ -31,22 +31,15 @@ export default async function FeaturePreviewPage() {
           <span className="font-bold text-xl mb-1 dark:text-white">
             HarmonyOS {appInfo.appName}
           </span>
-          <span className="font-bold text-base dark:text-white">
+          <span className="font-bold text-base dark:text-white mb-4">
             原生开发、更流畅、更快速
           </span>
           <Image
-            src="/light-startIcon.png"
+            src="/logo.png"
             alt="start icon"
-            width={120}
-            height={120}
-            className="block dark:hidden"
-          />
-          <Image
-            src="/dark-startIcon.png"
-            alt="start icon"
-            width={120}
-            height={120}
-            className="hidden dark:block"
+            width={88}
+            height={88}
+            className="block opacity-80 rounded-3xl"
           />
         </div>
       </div>

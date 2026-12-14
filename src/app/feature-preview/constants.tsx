@@ -1,5 +1,5 @@
 import { appInfo } from "@/config/ConfigData"
-import { Calculator, SettingsIcon, UserCircle2Icon, ArrowUpRightFromCircleIcon, ClipboardMinus, CloudAlert, Dumbbell, HeartHandshake, LayoutGrid, ChartColumnIncreasing, User } from 'lucide-react';
+import { Calculator, SettingsIcon, UserCircle2Icon, ArrowUpRightFromCircleIcon, ClipboardMinus, CloudAlert, Dumbbell, HeartHandshake, LayoutGrid, ChartColumnIncreasing, User, CalendarDays, ClipboardList, BookOpen } from 'lucide-react';
 
 export const VersionRecords = {
   '2.0.0': [
@@ -266,7 +266,7 @@ export const VersionRecords = {
       ]
     },
   ],
-  [appInfo.version]: [
+  '2.3.1': [
     {
       icon: <Dumbbell />,
       title: "训练中",
@@ -290,6 +290,90 @@ export const VersionRecords = {
           title: "",
           description: "",
           image: ["/update-function/2.3/1/b3e62dc0de1aa478fb12d686f606d0fd.jpg"]
+        },
+      ]
+    },
+  ],
+  /**
+   * 当前最新版本（3.0.0）功能更新说明；配图后续可补充至 /update-function/3.0/
+   */
+  [appInfo.version]: [
+    {
+      icon: <CalendarDays />,
+      title: "训练计划",
+      description: "新增训练计划系统，支持每周循环与多日周期排课，首页接入今日计划快捷开练，并支持自动顺延、多维预览与搭子共享。",
+      color: "from-red-500 to-pink-500",
+      details: [
+        {
+          title: "首页「今日计划」页签",
+          description: "首页三环统计区下方拆分为 <b>今日训练</b> 与 <b>今日计划</b> 双页签，启用计划后可直观查看今日待练任务、下一次训练与休息日状态，支持一键开练或跳过单次任务。",
+          image: ['/update-function/3.0.0/a9e8db8d4d060e08de36732098c652e2.jpg', '/update-function/3.0.0/b04f1bddc304a0f304c4cf6e3e5adb62.jpg'] as string[],
+        },
+        {
+          title: "每周循环与多日周期编排",
+          description: "支持 <b>每周循环</b>（固定周一至周日分化循环）与 <b>多日计划</b>（按固定天数或多周阶段性编排）两种模式，支持按日/按周复制清空、单日编辑，也可使用 <b>填充模板</b> 一键批量排课。",
+          image: ['/update-function/3.0.0/3272d3ad06bed855917b80383110c111.jpg', '/update-function/3.0.0/c50e2510cc703ece4584e15ae8df5684.jpg', '/update-function/3.0.0/fd5d4016c1278f07d3e4f51a85081750.jpg'] as string[],
+        },
+        {
+          title: "日历、肌群与长按多维预览",
+          description: "编辑页内置 <b>训练安排 / 日历 / 肌群热力图</b> 预览，边排课即可检查肌群覆盖是否均衡；列表长按计划卡片支持四页签视图预览，包含星期排布、动作组数统计与多周进度。",
+          image: ['/update-function/3.0.0/55c464726a42b271aeab06cecc7bcbe2.jpg', '/update-function/3.0.0/574c75e501fa1d9cf288cb89e5ccbbc4.jpg', '/update-function/3.0.0/20f9d265533eefd95a3d5541b33b14b2.jpg'] as string[],
+        },
+        {
+          title: "自动顺延与计划分享",
+          description: "支持开启 <b>自动顺延</b>（漏练自动向后顺延，关闭则按原日程跳过）；仅含系统动作的本人计划可分享给搭子，收到共享计划后支持只读预览或 <b>另存为我的计划</b> 独立修改与启用。",
+          image: ['/update-function/3.0.0/b33debd34e55462c29daf06931c9fac4.jpg', '/update-function/3.0.0/28937853a359d8ab57c22e84c4121ef0.jpg', '/update-function/3.0.0/46684bfb0c1ace5d48467eb9c584d850.jpg'] as string[],
+        },
+      ]
+    },
+    {
+      icon: <ClipboardList />,
+      title: "训练模板",
+      description: "新增训练模板管理与共享能力，支持快速复用单次训练课表、多维度筛选查找，并与训练计划、搭子分享深度联动。",
+      color: "from-blue-500 to-cyan-500",
+      details: [
+        {
+          title: "多种方式快速创建模板",
+          description: "支持在模板页从零新建、在历史【记录详情】中一键 <b>复制到模板</b>，或将搭子分享的共享模板 <b>另存为我的模板</b> 进行二次微调。",
+          image: ['/update-function/3.0.0/f0e70da843609db9d4e24801dbb3e405.jpg'] as string[],
+        },
+        {
+          title: "搜索与多维度组合筛选",
+          description: "顶栏支持按模板名称模糊搜索，并支持按 <b>模板来源（系统 / 我的 / 共享）</b>、<b>训练肌群</b> 与 <b>器械类型</b> 多维度组合筛选，快速定位目标模板。",
+          image: ['/update-function/3.0.0/c30f981eab10cedcde232d43c53220e3.jpg'] as string[],
+        },
+        {
+          title: "一键开练与计划批量填充",
+          description: "点击模板卡片预览动作与组数安排后可直接 <b>开始训练</b>；编辑训练计划时也可通过 <b>填充模板</b> 多选模板，一键填入对应训练日。",
+          image: ['/update-function/3.0.0/f269d078491be75a54bd56adc928f214.jpg', '/update-function/3.0.0/fd5d4016c1278f07d3e4f51a85081750.jpg'] as string[],
+        },
+        {
+          title: "双页签「待确认」分享中心",
+          description: "支持将仅含系统动作的个人模板分享给搭子，新增 <b>训练模板 / 训练计划</b> 双页签待确认分享中心集中预览、接受或拒绝邀请，并在【设置 → 通知管理】新增分享推送开关。",
+          image: ['/update-function/3.0.0/565b85bccda8ffd27a6ef61a3dc6dd91.jpg'] as string[],
+        },
+      ]
+    },
+    {
+      icon: <BookOpen />,
+      title: "使用帮助中心与快捷反馈",
+      description: "新增内置使用帮助中心与页面上下文帮助入口，覆盖核心使用技巧与规则说明，并支持随时提交问题与动作纠错反馈。",
+      color: "from-green-500 to-teal-500",
+      details: [
+        {
+          title: "内置使用帮助中心",
+          description: "涵盖 <b>训练执行、历史统计、训练计划、训练模板、动作库、搭子协作、工具账号</b> 7 大核心模块共 48 条实用问答，支持顶栏关键字搜索与分类筛选，快速定位解答。",
+          image: [] as string[],
+        },
+        {
+          title: "页面上下文半模态帮助与快捷反馈",
+          description: "在训练、统计、训练计划、训练模板等核心页面提供上下文 <b>半模态帮助</b> 入口，自动置顶当前页面高频问题，同时内置公共快捷反馈弹窗方便随时提交建议。",
+          image: [] as string[],
+        },
+        {
+          title: "动作步骤展示与纠错反馈",
+          description: "动作详情页新增 <b>难度等级</b> 标签与 <b>查看步骤</b> 半模态展示，浏览标准动作要点时可在步骤弹窗右上角直接提交动作描述或步骤纠错反馈。",
+          image: [] as string[],
         },
       ]
     },

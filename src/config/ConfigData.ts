@@ -87,11 +87,212 @@ export type Task = {
   content: string;
   priority: 'low' | 'medium' | 'high';
   tags: string[];
+  /** 在「即将上线」列表中展示的模块图标 */
+  icon?: string;
+  /** 在「即将上线」列表中展示的模块名称 */
+  title?: string;
   // comments: number;
   // attachments: number;
   dueDate?: string;
   link?: string;
 };
+
+/**
+ * 「即将上线」功能预告条目结构（由看板未完成任务派生）
+ */
+export type FeatureItem = {
+  icon: string;
+  title: string;
+  desc: string;
+  status: '' | '开发中' | '即将上线';
+};
+
+/**
+ * 看板列状态到「即将上线」展示文案的映射：
+ * - in-test（测试中）→ 即将上线
+ * - in-progress（进行中）→ 开发中
+ * - todo（待办）→ 空字符串
+ */
+const TASK_COLUMN_TO_FEATURE_STATUS: Record<string, FeatureItem['status']> = {
+  'in-test': '即将上线',
+  'in-progress': '开发中',
+  todo: '',
+};
+
+/**
+ * 看板任务列表（同时作为「即将上线」功能列表的数据源）
+ */
+const initialTasks: Task[] = [
+  {
+    id: '1',
+    columnId: 'in-progress',
+    content: '碰一碰功能',
+    icon: '📱',
+    title: '系统',
+    priority: 'low',
+    tags: ['开发', '新的'],
+    // comments: 3,
+    // attachments: 2,
+    // dueDate: "Tomorrow",
+  },
+  // {
+  //   id: '2',
+  //   columnId: 'in-test',
+  //   content: '实况窗功能',
+  //   priority: 'medium',
+  //   tags: ['新的'],
+  //   // comments: 1,
+  //   // attachments: 0,
+  //   // dueDate: "Next Week",
+  // },
+  {
+    id: '2.1',
+    columnId: 'todo',
+    content: '更多动作',
+    icon: '💪',
+    title: '动作库',
+    priority: 'high',
+    tags: ['新的'],
+    // comments: 1,
+    // attachments: 0,
+    // dueDate: "Next Week",
+  },
+  {
+    id: '2.2',
+    columnId: 'todo',
+    content: '支持计时训练',
+    icon: '🗒️',
+    title: '训练记录',
+    priority: 'high',
+    tags: ['开发', '新的'],
+  },
+  {
+    id: '2.1.1',
+    columnId: 'in-progress',
+    content: '支持超级组',
+    icon: '🗒️',
+    title: '训练记录',
+    priority: 'high',
+    tags: ['新的'],
+    // comments: 1,
+    // attachments: 0,
+    // dueDate: "Next Week",
+  },
+  // {
+  //   id: '3',
+  //   columnId: 'in-test',
+  //   content: '优化训练页面部分功能操作简化',
+  //   priority: 'high',
+  //   tags: ['优化'],
+  //   // comments: 5,
+  //   // attachments: 1,
+  //   // dueDate: "Today",
+  // },
+  // {
+  //   id: '3.1',
+  //   columnId: 'in-test',
+  //   content: '统计分析功能',
+  //   priority: 'high',
+  //   tags: ['新'],
+  //   // comments: 5,
+  //   // attachments: 1,
+  //   // dueDate: "Today",
+  // },
+  // {
+  //   id: '4',
+  //   columnId: 'in-test',
+  //   content: '动作库新增常用功能',
+  //   priority: 'medium',
+  //   tags: ['新的'],
+  //   // comments: 2,
+  //   // attachments: 1,
+  //   // dueDate: "Yesterday",
+  // },
+  // {
+  //   id: '5',
+  //   columnId: 'in-test',
+  //   content: '优化动作库搜索功能',
+  //   priority: 'medium',
+  //   tags: ['优化'],
+  //   // comments: 2,
+  //   // attachments: 1,
+  //   // dueDate: "Yesterday",
+  // },
+  // {
+  //   id: '5-1',
+  //   columnId: 'in-test',
+  //   content: '优化首页顶部设置体重，视图显示问题',
+  //   priority: 'low',
+  //   tags: ['优化'],
+  //   // comments: 2,
+  //   // attachments: 1,
+  //   // dueDate: "Yesterday",
+  // },
+  {
+    id: '3.0.0',
+    columnId: 'done',
+    content: 'Release v3.0.0',
+    priority: 'high',
+    tags: ['发布'],
+    link: './feature-preview?version=3.0.0',
+    dueDate: '2026/12/14',
+  },
+  {
+    id: '6.3.1',
+    columnId: 'done',
+    content: 'Release v2.3.1',
+    priority: 'high',
+    tags: ['发布'],
+    link: './feature-preview?version=2.3.1',
+    // comments: 12,
+    // attachments: 4,
+    dueDate: '2026/08/07',
+  },
+  {
+    id: '6.3',
+    columnId: 'done',
+    content: 'Release v2.3.0',
+    priority: 'high',
+    tags: ['发布'],
+    link: './feature-preview?version=2.3.0',
+    // comments: 12,
+    // attachments: 4,
+    dueDate: '2026/06/17',
+  },
+  {
+    id: '6.2',
+    columnId: 'done',
+    content: 'Release v2.2.0',
+    priority: 'high',
+    tags: ['发布'],
+    link: './feature-preview?version=2.2.0',
+    // comments: 12,
+    // attachments: 4,
+    dueDate: '2026/05/14',
+  },
+  {
+    id: '6.1',
+    columnId: 'done',
+    content: 'Release v2.1.0',
+    priority: 'high',
+    tags: ['发布'],
+    link: './feature-preview?version=2.1.0',
+    // comments: 12,
+    // attachments: 4,
+    dueDate: '2026/03/30',
+  },
+  {
+    id: '6',
+    columnId: 'done',
+    content: 'Release v2.0.0',
+    priority: 'high',
+    tags: ['发布'],
+    link: './feature-preview?version=2.0.0',
+    // comments: 12,
+    // attachments: 4,
+    dueDate: '2026/01/08',
+  },
+];
 
 /**
  * app 配置
@@ -101,7 +302,7 @@ export const appInfo = {
   appNameEn: 'NextSet',
   appDesc:
     '完全免费的力量训练记录与数据分析 App，专为健身爱好者打造。无论你是初学者还是资深玩家，都能用它轻松记录训练。',
-  version: '2.3.1',
+  version: '3.0.0',
   appLogo: '/logo.png',
   downloadUrl: 'https://url.cloud.huawei.com/xq7Yg59fGg',
   github: {
@@ -139,153 +340,7 @@ export const appInfo = {
     { id: 'done', title: '完成' },
   ] as Column[],
 
-  initialTasks: [
-    {
-      id: '1',
-      columnId: 'todo',
-      content: '碰一碰功能',
-      priority: 'low',
-      tags: ['开发', '新的'],
-      // comments: 3,
-      // attachments: 2,
-      // dueDate: "Tomorrow",
-    },
-    // {
-    //   id: '2',
-    //   columnId: 'in-test',
-    //   content: '实况窗功能',
-    //   priority: 'medium',
-    //   tags: ['新的'],
-    //   // comments: 1,
-    //   // attachments: 0,
-    //   // dueDate: "Next Week",
-    // },
-    {
-      id: '2.1',
-      columnId: 'in-progress',
-      content: '更多动作',
-      priority: 'high',
-      tags: ['新的'],
-      // comments: 1,
-      // attachments: 0,
-      // dueDate: "Next Week",
-    },
-    {
-      id: '2.1.1',
-      columnId: 'in-progress',
-      content: '训练计划',
-      priority: 'medium',
-      tags: ['新的'],
-      // comments: 1,
-      // attachments: 0,
-      // dueDate: "Next Week",
-    },
-    // {
-    //   id: '3',
-    //   columnId: 'in-test',
-    //   content: '优化训练页面部分功能操作简化',
-    //   priority: 'high',
-    //   tags: ['优化'],
-    //   // comments: 5,
-    //   // attachments: 1,
-    //   // dueDate: "Today",
-    // },
-    // {
-    //   id: '3.1',
-    //   columnId: 'in-test',
-    //   content: '统计分析功能',
-    //   priority: 'high',
-    //   tags: ['新'],
-    //   // comments: 5,
-    //   // attachments: 1,
-    //   // dueDate: "Today",
-    // },
-    // {
-    //   id: '4',
-    //   columnId: 'in-test',
-    //   content: '动作库新增常用功能',
-    //   priority: 'medium',
-    //   tags: ['新的'],
-    //   // comments: 2,
-    //   // attachments: 1,
-    //   // dueDate: "Yesterday",
-    // },
-    // {
-    //   id: '5',
-    //   columnId: 'in-test',
-    //   content: '优化动作库搜索功能',
-    //   priority: 'medium',
-    //   tags: ['优化'],
-    //   // comments: 2,
-    //   // attachments: 1,
-    //   // dueDate: "Yesterday",
-    // },
-    // {
-    //   id: '5-1',
-    //   columnId: 'in-test',
-    //   content: '优化首页顶部设置体重，视图显示问题',
-    //   priority: 'low',
-    //   tags: ['优化'],
-    //   // comments: 2,
-    //   // attachments: 1,
-    //   // dueDate: "Yesterday",
-    // },
-    {
-      id: '6.3.1',
-      columnId: 'done',
-      content: 'Release v2.3.1',
-      priority: 'high',
-      tags: ['发布'],
-      link: './feature-preview?version=2.3.1',
-      // comments: 12,
-      // attachments: 4,
-      dueDate: '2026/08/07',
-    },
-    {
-      id: '6.3',
-      columnId: 'done',
-      content: 'Release v2.3.0',
-      priority: 'high',
-      tags: ['发布'],
-      link: './feature-preview?version=2.3.0',
-      // comments: 12,
-      // attachments: 4,
-      dueDate: '2026/06/17',
-    },
-    {
-      id: '6.2',
-      columnId: 'done',
-      content: 'Release v2.2.0',
-      priority: 'high',
-      tags: ['发布'],
-      link: './feature-preview?version=2.2.0',
-      // comments: 12,
-      // attachments: 4,
-      dueDate: '2026/05/14',
-    },
-    {
-      id: '6.1',
-      columnId: 'done',
-      content: 'Release v2.1.0',
-      priority: 'high',
-      tags: ['发布'],
-      link: './feature-preview?version=2.1.0',
-      // comments: 12,
-      // attachments: 4,
-      dueDate: '2026/03/30',
-    },
-    {
-      id: '6',
-      columnId: 'done',
-      content: 'Release v2.0.0',
-      priority: 'high',
-      tags: ['发布'],
-      link: './feature-preview?version=2.0.0',
-      // comments: 12,
-      // attachments: 4,
-      dueDate: '2026/01/08',
-    },
-  ] as Task[],
+  initialTasks,
 
   services: [
     {
@@ -417,30 +472,15 @@ export const appInfo = {
     { text: '用户协议', href: '/terms' },
   ],
 
-  feature: [
-    {
-      icon: '📱',
-      title: '系统',
-      desc: '碰一碰功能',
-      status: '',
-    },
-    {
-      icon: '💪',
-      title: '动作库',
-      desc: '更多动作',
-      status: '即将上线',
-    },
-    {
-      icon: '🗒️',
-      title: '训练记录',
-      desc: '支持计时训练',
-      status: '',
-    },
-    {
-      icon: '🗒️',
-      title: '训练计划',
-      desc: '',
-      status: '开发中',
-    },
-  ],
+  /**
+   * 继承自 initialTasks 中未完成（非 done）的任务，自动映射展示状态
+   */
+  feature: initialTasks
+    .filter((task) => task.columnId !== 'done')
+    .map<FeatureItem>((task) => ({
+      icon: task.icon ?? '',
+      title: task.title ?? '',
+      desc: task.content,
+      status: TASK_COLUMN_TO_FEATURE_STATUS[String(task.columnId)] ?? '',
+    })),
 };
