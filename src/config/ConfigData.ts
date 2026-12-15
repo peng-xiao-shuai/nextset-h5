@@ -124,6 +124,15 @@ const TASK_COLUMN_TO_FEATURE_STATUS: Record<string, FeatureItem['status']> = {
  */
 const initialTasks: Task[] = [
   {
+    id: '2.3',
+    columnId: 'in-test',
+    content: '意见反馈功能升级',
+    icon: '💬',
+    title: '系统',
+    priority: 'high',
+    tags: ['优化'],
+  },
+  {
     id: '1',
     columnId: 'in-progress',
     content: '碰一碰功能',
