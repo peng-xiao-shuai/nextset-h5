@@ -34,6 +34,10 @@ const pathMetaData = {
     title: '环形水波倒影',
     description: '环形水波倒影',
   },
+  '/annual-report': {
+    title: '年度训练总览',
+    description: `打开 ${appInfo.appName} 查看你的年度训练统计、打卡热力图与专属长图海报`,
+  },
   '/not-found': {
     title: '404',
     description: '页面未找到',
