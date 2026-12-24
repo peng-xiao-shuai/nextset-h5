@@ -124,6 +124,15 @@ const TASK_COLUMN_TO_FEATURE_STATUS: Record<string, FeatureItem['status']> = {
  */
 const initialTasks: Task[] = [
   {
+    id: '2.4',
+    columnId: 'in-test',
+    content: '年度训练报告',
+    icon: '📊',
+    title: '统计分析',
+    priority: 'high',
+    tags: ['新的'],
+  },
+  {
     id: '2.3',
     columnId: 'in-test',
     content: '意见反馈功能升级',
@@ -168,7 +177,7 @@ const initialTasks: Task[] = [
   },
   {
     id: '2.2',
-    columnId: 'todo',
+    columnId: 'in-test',
     content: '支持计时训练',
     icon: '🗒️',
     title: '训练记录',
@@ -177,7 +186,7 @@ const initialTasks: Task[] = [
   },
   {
     id: '2.1.1',
-    columnId: 'in-progress',
+    columnId: 'in-test',
     content: '支持超级组',
     icon: '🗒️',
     title: '训练记录',
@@ -236,6 +245,15 @@ const initialTasks: Task[] = [
   //   // comments: 2,
   //   // attachments: 1,
   //   // dueDate: "Yesterday",
+  // },
+  // {
+  //   id: '3.1.0',
+  //   columnId: 'done',
+  //   content: 'Release v3.1.0',
+  //   priority: 'high',
+  //   tags: ['发布'],
+  //   link: './feature-preview?version=3.1.0',
+  //   dueDate: '2026/12/24',
   // },
   {
     id: '3.0.0',
@@ -356,13 +374,13 @@ export const appInfo = {
       icon: Dumbbell,
       title: '训练记录',
       description:
-        '快速记录每一次力量训练，让进步有迹可循。支持自定义动作库，让训练不在受限。',
+        '快速记录每一次力量训练，支持超级组与计时训练，让进步有迹可循。支持自定义动作库，让训练不受限。',
       badge: null,
     },
     {
       icon: BarChart3,
       title: '数据分析',
-      description: '用数据看见你的成长，训练进步一目了然。',
+      description: '用数据看见你的成长，含年度训练报告等多维统计，训练进步一目了然。',
       badge: '新功能',
     },
     {

@@ -1,5 +1,4 @@
-import { appInfo } from "@/config/ConfigData"
-import { Calculator, SettingsIcon, UserCircle2Icon, ArrowUpRightFromCircleIcon, ClipboardMinus, CloudAlert, Dumbbell, HeartHandshake, LayoutGrid, ChartColumnIncreasing, User, CalendarDays, ClipboardList, BookOpen } from 'lucide-react';
+import { Calculator, SettingsIcon, UserCircle2Icon, ArrowUpRightFromCircleIcon, ClipboardMinus, CloudAlert, Dumbbell, HeartHandshake, LayoutGrid, ChartColumnIncreasing, User, CalendarDays, ClipboardList, BookOpen, Sparkles, Layers, Timer, MessageSquare } from 'lucide-react';
 
 export const VersionRecords = {
   '2.0.0': [
@@ -295,9 +294,9 @@ export const VersionRecords = {
     },
   ],
   /**
-   * 当前最新版本（3.0.0）功能更新说明；配图后续可补充至 /update-function/3.0/
+   * 3.0.0 版本功能更新说明
    */
-  [appInfo.version]: [
+  '3.0.0': [
     {
       icon: <CalendarDays />,
       title: "训练计划",
@@ -373,6 +372,108 @@ export const VersionRecords = {
         {
           title: "动作步骤展示与纠错反馈",
           description: "动作详情页新增 <b>难度等级</b> 标签与 <b>查看步骤</b> 半模态展示，浏览标准动作要点时可在步骤弹窗右上角直接提交动作描述或步骤纠错反馈。",
+          image: [] as string[],
+        },
+      ]
+    },
+  ],
+  /**
+   * 3.1.0 版本功能更新说明；配图后续可补充至 /update-function/3.1.0/
+   */
+  '3.1.0': [
+    {
+      icon: <Sparkles />,
+      title: "年度训练统计报告",
+      description: "新增年度训练统计报告页面，支持按年份回看全年训练数据、双半年热力图与肌群器械分布，并支持自定义海报与高清长图分享。",
+      color: "from-red-500 to-pink-500",
+      details: [
+        {
+          title: "入口与全年多维总览",
+          description: "可在【历史统计】与【我的】菜单进入年度报告，支持 <b>切换年份</b> 查看全年训练总结、<b>双半年训练热力图</b>、肌群与器械分布等维度数据。",
+          image: [] as string[],
+        },
+        {
+          title: "自定义海报与高清长图分享",
+          description: "支持自由配置海报展示模块，生成包含 <b>高容错二维码</b> 的年度长图分享海报，支持扫码直达对应年份报告与安装后延迟跳转。",
+          image: [] as string[],
+        },
+        {
+          title: "内置年度报告帮助",
+          description: "页面右上角 <b>?</b> 入口提供年度报告统计口径与常见问题解答，方便快速了解数据来源与计算规则。",
+          image: [] as string[],
+        },
+      ]
+    },
+    {
+      icon: <Layers />,
+      title: "超级组（Superset）全链路支持",
+      description: "训练、计划与模板全面支持超级组编排与执行，重构详情页超级组展示卡片，训练节奏更清晰连贯。",
+      color: "from-blue-500 to-cyan-500",
+      details: [
+        {
+          title: "训练中超级组编排与交互",
+          description: "训练中支持编排超级组（上限 <b>6 个动作</b>），提供展开/收起动画、成员栏折叠与排序弹窗，组间切换更顺畅。",
+          image: [] as string[],
+        },
+        {
+          title: "训练计划与模板编排",
+          description: "训练计划与训练模板编辑页同步支持超级组编排，开练时即可按编排结构直接加载。",
+          image: [] as string[],
+        },
+        {
+          title: "详情页叠层头图与双列网格卡片",
+          description: "重构训练详情与预览页超级组卡片为 <b>叠层头图 + 双列网格</b> 布局，合并成员字母角标与组号显示，层次一目了然。",
+          image: [] as string[],
+        },
+      ]
+    },
+    {
+      icon: <Timer />,
+      title: "计时训练动作全链路支持",
+      description: "动作库、训练执行、计划模板与趋势图表全面支持计时类动作，适配平板支撑、悬挂等按时长记录的训练场景。",
+      color: "from-yellow-500 to-orange-500",
+      details: [
+        {
+          title: "动作库支持计时类型",
+          description: "动作库支持创建与展示 <b>计时类型</b> 训练动作，动作历史趋势图表同步新增 <b>时长维度</b> 展示。",
+          image: [] as string[],
+        },
+        {
+          title: "组内计时与计时偏好设置",
+          description: "计时组默认 <b>60 秒</b>，合并计时与完成操作减少点击；设置页新增 <b>计时训练偏好设置</b>，支持云端与本地同步。",
+          image: [] as string[],
+        },
+        {
+          title: "计划、模板与统计适配",
+          description: "训练计划与模板编辑页支持编排计时动作，训练容量统计自动排除计时动作，数据口径更准确。",
+          image: [] as string[],
+        },
+      ]
+    },
+    {
+      icon: <MessageSquare />,
+      title: "意见反馈中心升级与效率优化",
+      description: "升级为多轮双向工单反馈体验，并优化首页历史回看、模板复制、站内通知搜索与多项稳定性细节。",
+      color: "from-green-500 to-teal-500",
+      details: [
+        {
+          title: "意见反馈多轮工单回复",
+          description: "【我的】新增 <b>反馈历史</b> 与工单详情半模态，支持带标题提交反馈、查看官方回复、编辑原反馈（官方回复前）、<b>多轮追评</b> 及推送直达工单详情。",
+          image: [] as string[],
+        },
+        {
+          title: "首页按日期切换查看历史训练",
+          description: "首页支持按日期切换回看历史训练与本地离线记录；<b>已结束</b> 训练点击直达详情页，进行中训练进入训练页。",
+          image: [] as string[],
+        },
+        {
+          title: "长按记录原地复制到模板",
+          description: "训练记录卡片长按菜单新增 <b>复制到模板</b> 入口，原地弹出新建模板弹窗，无需跳转模板列表页。",
+          image: [] as string[],
+        },
+        {
+          title: "站内通知搜索与体验细节优化",
+          description: "站内通知聚焦系统通知并支持关键字检索；批量更新公共空状态插画；新增华为应用市场应用内好评引导，并修复华为运动健康同步时长校验、单位换算精度与统计口径等问题。",
           image: [] as string[],
         },
       ]
